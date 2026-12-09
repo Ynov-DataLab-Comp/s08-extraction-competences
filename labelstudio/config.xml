@@ -1,0 +1,9 @@
+<View>
+  <Header value="Repérer les OUTILS, LANGAGES et COMPÉTENCES (voir docs/guide_annotation.md)"/>
+  <Labels name="label" toName="text">
+    <Label value="OUTIL" background="#4C78A8"/>
+    <Label value="LANGAGE" background="#F58518"/>
+    <Label value="COMPETENCE" background="#54A24B"/>
+  </Labels>
+  <Text name="text" value="$text" granularity="word"/>
+</View>

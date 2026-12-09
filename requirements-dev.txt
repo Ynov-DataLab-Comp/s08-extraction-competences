@@ -1,0 +1,6 @@
+huggingface_hub[cli]
+nbstripout
+ipykernel
+datasets
+pandas
+seqeval
