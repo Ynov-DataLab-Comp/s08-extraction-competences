@@ -16,12 +16,20 @@ import os
 # 00 · Conversion de l'export Label Studio en dataset BIO
 
 # Config du groupe : lue dans projet.env (passée par job.ps1 / local.ps1)
-HF_ORG = os.environ.get("HF_ORG", "datalab-comp-ynov")   # défini dans projet.env
+HF_ORG = os.environ.get("HF_ORG", "ynov")   # défini dans projet.env
 GROUPE = os.environ.get("GROUPE", "groupeA")       # défini dans projet.env
-MODEL_ID = f"{HF_ORG}/s08-extraction-competences-{GROUPE}"
-DATASET_ID = f"{HF_ORG}/s08-extraction-competences-dataset-{GROUPE}"
+MODEL_ID = f"{HF_ORG}/datalab-s08-extraction-competences-{GROUPE}"
+DATASET_ID = f"{HF_ORG}/datalab-s08-extraction-competences-dataset-{GROUPE}"
 CHECKPOINT = "almanach/camembert-base"
 ENTITES = ["OUTIL", "LANGAGE", "COMPETENCE"]
+
+# Création des repos dans le resource group Ynov du labo (sinon le Hub refuse l'écriture)
+from huggingface_hub import create_repo
+RESOURCE_GROUP_ID = os.environ.get("RESOURCE_GROUP_ID") or None
+def creer_repo(repo_id, repo_type="model"):
+    create_repo(repo_id, repo_type=repo_type, exist_ok=True, resource_group_id=RESOURCE_GROUP_ID)
+creer_repo(DATASET_ID, "dataset")
+creer_repo(MODEL_ID)
 
 import json, re
 export = json.load(open("data/export_labelstudio.json", encoding="utf-8"))

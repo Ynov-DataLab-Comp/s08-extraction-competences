@@ -1,7 +1,7 @@
 import gradio as gr
 from transformers import pipeline
 
-MODEL_ID = "datalab-comp-ynov/s08-extraction-competences-groupeA"  # à adapter
+MODEL_ID = "ynov/datalab-s08-extraction-competences-groupeA"  # à adapter
 ner = pipeline("token-classification", model=MODEL_ID, aggregation_strategy="simple")
 
 def predict(texte):
